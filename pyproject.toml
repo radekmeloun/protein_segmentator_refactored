@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protein-segmentator"
+version = "2.0.0"
+description = "Unsupervised sequence segmentation using association measures (MI, t-score, DTS)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Radek Meloun"}]
+keywords = ["bioinformatics", "segmentation", "protein", "nlp", "mutual-information"]
+
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+viz = [
+    "pymol-open-source>=2.5; platform_system != 'Windows'",
+]
+
+[project.scripts]
+protein-segmentator = "protein_segmentator.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["protein_segmentator*"]

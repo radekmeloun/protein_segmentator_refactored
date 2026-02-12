@@ -1,0 +1,17 @@
+mi  mean: 2.99712
+mi  dev : 2.3172
+mi  min : -13.4899
+mi  max : 15.2941
+
+ts  mean: 7.54215
+ts  dev : 10.2807
+ts  min : -1115.06
+ts  max : 52.7999
+
+dts mean: 0.000619541
+dts dev : 16.8443
+dts min : -88.9091
+dts max : 113.835
+
+mi expected: 0.000000000000
+ts expected: 0.000000000000

@@ -1,0 +1,53 @@
+# Protein segmentation: Bovine Rhodopsin + GPCR complete
+# Using SGT estimator, average window, winSize=6, contextSize=3
+# Based on thesis Chapter 4 experiments on transmembrane helix detection
+
+input:
+  training_sequence: "../../proteinSegmantator_CD/data/inputs/proteins/gpcr_complete_line_inp.txt"
+  segment_sequence: "../../proteinSegmantator_CD/data/inputs/proteins/bovine_rhodopsin_segment.txt"
+
+output:
+  results_prefix: "../results/proteins/bovine_rhodopsin_gpcr_complete_avg_sgt_6_3"
+  frequency_file: "../results/proteins/bovine_rhodopsin_gpcr_complete_avg_sgt_6_3_frequency.txt"
+  data_file: "../results/proteins/bovine_rhodopsin_gpcr_complete_avg_sgt_6_3.data"
+  random_stats_prefix: "../results/proteins/bovine_rhodopsin_gpcr_complete_avg_sgt_6_3"
+
+alphabet:
+  complete: "acdefghiklmnpqrstvwxy"
+  reduced: "acdefghiklmnpqrstvwxy"
+  use_reduction: false
+
+analysis:
+  window_size: 6
+  context_size: 3
+  use_fixed_window: false
+  estimation_method: sgt
+
+segmentation:
+  mode: simple
+  measures:
+    mi: true
+    ts: false
+    dts: true
+    mi_ts_combined: false
+  bounds:
+    mi:
+      upper: 1.0
+      mean: 0.0
+      lower: -1.0
+    ts:
+      upper: 1.0
+      mean: 0.0
+      lower: -1.0
+    dts:
+      upper: 1.5
+      mean: 0.0
+      lower: -1.5
+  minimum_window:
+    mi: 7
+    dts: 3
+  nearby_segmentation_window: 7
+
+random_test:
+  enabled: true
+  false_reject_probability: 0.01
